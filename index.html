@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10公里挑戰者 - 訓練與配速工具箱</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans TC', sans-serif; scroll-behavior: smooth; }
+        .bg-10k { background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+        .accent-color { color: #2dd4bf; }
+        .bg-accent { background-color: #2dd4bf; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Nav -->
+    <nav class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold text-slate-900 flex items-center">
+                <i class="fas fa-bolt accent-color mr-2"></i> 10K 挑戰者工具箱
+            </h1>
+            <div class="space-x-6 hidden md:flex text-sm font-medium">
+                <a href="#training" class="hover:accent-color">訓練課表</a>
+                <a href="#calc" class="hover:accent-color">配速計算</a>
+                <a href="#experience" class="hover:accent-color">歷程體感</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="bg-10k text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-black mb-4">掌握 10,000 公尺的節奏</h2>
+            <p class="text-slate-400 text-lg mb-8">10K 是速度與耐力的甜蜜點。無論是首跑完賽還是突破 40 分大關，這裡有你需要的科學依據。</p>
+            <div class="flex justify-center gap-4">
+                <a href="#calc" class="bg-accent text-slate-900 px-6 py-2 rounded-full font-bold hover:brightness-110 transition">計算我的配速</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12">
+
+        <!-- Training Plan Section -->
+        <section id="training" class="mb-20">
+            <div class="flex items-center mb-8">
+                <div class="h-8 w-2 bg-accent mr-4"></div>
+                <h3 class="text-2xl font-bold">10K 訓練課表架構</h3>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Level 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="text-xs font-bold text-blue-500 uppercase">初階：健康完賽</span>
+                    <h4 class="text-xl font-bold mt-2 mb-4">建立跑量</h4>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 每週跑 3-4 天</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 輕鬆跑 (E-Pace) 30-50分</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 週末長跑目標：8-12 KM</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 核心肌群訓練每週 2 次</li>
+                    </ul>
+                </div>
+
+                <!-- Level 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="text-xs font-bold text-emerald-500 uppercase">中階：突破自我</span>
+                    <h4 class="text-xl font-bold mt-2 mb-4">速耐力強化</h4>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 引入間歇跑 (如: 800m x 6)</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 節奏跑 (Tempo) 訓練乳酸閾值</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 每週總里程 30-45 KM</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 漸進式配速練習</li>
+                    </ul>
+                </div>
+
+                <!-- Level 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <span class="text-xs font-bold text-red-500 uppercase">進階：追求 PB</span>
+                    <h4 class="text-xl font-bold mt-2 mb-4">極限速度</h4>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 高強度間歇 (400m x 12)</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 10K 目標配速跑訓練</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 跑後爆發力與阻力訓練</li>
+                        <li class="flex items-center"><i class="fas fa-check-circle mr-2 accent-color"></i> 嚴格監控心率與體感</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calc" class="mb-20">
+            <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-6">10K 配速與目標預測</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-slate-400 mb-2">設定 10K 目標時間</label>
+                                <div class="flex gap-4">
+                                    <div class="flex-1">
+                                        <input type="number" id="targetH" placeholder="時" value="0" class="w-full bg-slate-800 border-none rounded-xl p-3 text-white">
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="number" id="targetM" placeholder="分" value="50" class="w-full bg-slate-800 border-none rounded-xl p-3 text-white">
+                                    </div>
+                                    <div class="flex-1">
+                                        <input type="number" id="targetS" placeholder="秒" value="0" class="w-full bg-slate-800 border-none rounded-xl p-3 text-white">
+                                    </div>
+                                </div>
+                            </div>
+                            <button onclick="calculate10K()" class="w-full bg-accent text-slate-900 py-3 rounded-xl font-bold hover:brightness-110 transition">立即計算</button>
+                        </div>
+                    </div>
+                    
+                    <div id="resultBox" class="bg-white text-slate-900 p-8 rounded-2xl flex flex-col justify-center text-center">
+                        <p class="text-slate-500 text-sm font-bold">10K 建議平均配速</p>
+                        <h2 id="finalPace" class="text-6xl font-black accent-color my-4">5'00"</h2>
+                        <div class="grid grid-cols-2 gap-4 mt-4 border-t pt-6">
+                            <div>
+                                <p class="text-xs text-slate-400">5KM 分段點</p>
+                                <p id="split5K" class="font-bold text-lg">25:00</p>
+                            </div>
+                            <div>
+                                <p class="text-xs text-slate-400">訓練配速 (E)</p>
+                                <p id="trainPace" class="font-bold text-lg">5:45 ~ 6:10</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section id="experience" class="mb-20">
+            <h3 class="text-2xl font-bold mb-10 text-center">10 公里的生理歷程體感</h3>
+            <div class="space-y-6">
+                <!-- 0-2k -->
+                <div class="flex items-center gap-6 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center font-bold">0-2K</div>
+                    <div>
+                        <h5 class="font-bold text-lg">尋找節奏期</h5>
+                        <p class="text-slate-600 text-sm">剛出發時身體感覺輕盈，呼吸平穩。重點是避免被人群帶快，壓制想衝刺的慾望，專注於預定配速。</p>
+                    </div>
+                </div>
+                <!-- 2-5k -->
+                <div class="flex items-center gap-6 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="bg-emerald-100 text-emerald-600 w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center font-bold">2-5K</div>
+                    <div>
+                        <h5 class="font-bold text-lg">穩定巡航期</h5>
+                        <p class="text-slate-600 text-sm">呼吸開始變深。此時應該進入所謂的「心流」，維持固定的步頻與步幅。若 5K 感到非常吃力，代表配速過快。</p>
+                    </div>
+                </div>
+                <!-- 5-8k -->
+                <div class="flex items-center gap-6 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="bg-orange-100 text-orange-600 w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center font-bold">5-8K</div>
+                    <div>
+                        <h5 class="font-bold text-lg">乳酸閾值考驗期</h5>
+                        <p class="text-slate-600 text-sm">乳酸開始堆積，雙腿變沉。這是 10K 最困難的階段，大腦會開始發出「慢一點」的信號。這時需要意志力來維持配速。</p>
+                    </div>
+                </div>
+                <!-- 8-10k -->
+                <div class="flex items-center gap-6 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="bg-red-100 text-red-600 w-16 h-16 rounded-full flex-shrink-0 flex items-center justify-center font-bold">8-10K</div>
+                    <div>
+                        <h5 class="font-bold text-lg">最後衝刺期</h5>
+                        <p class="text-slate-600 text-sm">看到終點在望，將剩餘能量全部釋放。呼吸會變得急促，心率達到最高值。維持動作不走樣直到踏過計時地毯。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Training Terms -->
+        <section class="bg-white p-8 rounded-3xl border border-slate-200">
+            <h4 class="text-xl font-bold mb-6">10K 訓練核心關鍵字</h4>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h6 class="font-bold accent-color mb-1">間歇跑 (Intervals)</h6>
+                    <p class="text-sm text-slate-500 italic">提高最大攝氧量 (VO2 Max)。例如：衝刺 800 公尺後慢跑 200 公尺，重複多次。</p>
+                </div>
+                <div>
+                    <h6 class="font-bold accent-color mb-1">節奏跑 (Tempo Run)</h6>
+                    <p class="text-sm text-slate-500 italic">提高乳酸閾值。以稍微吃力但能維持 20-30 分鐘的速度進行平穩跑步。</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-500 py-10 text-center text-sm">
+        <p>10,000 公尺，是向自己致敬的距離。</p>
+    </footer>
+
+    <script>
+        function calculate10K() {
+            const h = parseInt(document.getElementById('targetH').value) || 0;
+            const m = parseInt(document.getElementById('targetM').value) || 0;
+            const s = parseInt(document.getElementById('targetS').value) || 0;
+            
+            const totalSec = (h * 3600) + (m * 60) + s;
+            if (totalSec <= 0) return;
+
+            // Target Pace (per km)
+            const pacePerKm = totalSec / 10;
+            const pMin = Math.floor(pacePerKm / 60);
+            const pSec = Math.round(pacePerKm % 60);
+            document.getElementById('finalPace').innerText = `${pMin}'${pSec < 10 ? '0' : ''}${pSec}"`;
+
+            // 5K Split
+            const split5KSec = totalSec / 2;
+            const sM = Math.floor(split5KSec / 60);
+            const sS = Math.round(split5KSec % 60);
+            document.getElementById('split5K').innerText = `${sM}:${sS < 10 ? '0' : ''}${sS}`;
+
+            // Training Pace (E-Pace Approx)
+            // Rule of thumb: E pace is roughly 60-90s slower than race pace
+            const eStart = pacePerKm + 45;
+            const eEnd = pacePerKm + 80;
+            
+            const formatP = (sec) => {
+                const mm = Math.floor(sec / 60);
+                const ss = Math.round(sec % 60);
+                return `${mm}:${ss < 10 ? '0' : ''}${ss}`;
+            };
+            
+            document.getElementById('trainPace').innerText = `${formatP(eStart)} ~ ${formatP(eEnd)}`;
+            
+            // Effect
+            const rb = document.getElementById('resultBox');
+            rb.style.transform = 'scale(1.02)';
+            setTimeout(() => rb.style.transform = 'scale(1)', 150);
+        }
+
+        window.onload = calculate10K;
+    </script>
+</body>
+</html>
